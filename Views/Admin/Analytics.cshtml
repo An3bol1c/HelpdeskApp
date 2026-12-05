@@ -16,18 +16,34 @@
     <strong>@Model.Sum(p => p.Count)</strong>
 </div>
 
-<table class="table table-striped">
+@{
+    var total = Model.Sum(p => p.Count);
+}
+
+<table class="table table-striped align-middle">
     <thead>
         <tr>
             <th>Puslapis</th>
+            <th style="width: 50%;">Lankomumo dalis</th>
             <th>Peržiūrų skaičius</th>
         </tr>
     </thead>
     <tbody>
         @foreach (var item in Model)
         {
+            var percent = total > 0
+                ? (int)Math.Round(item.Count * 100.0 / total)
+                : 0;
+
             <tr>
                 <td>@item.Page</td>
+                <td>
+                    <div class="progress">
+                        <div class="progress-bar"
+                             style="width: @(percent)%;">
+                        </div>
+                    </div>
+                </td>
                 <td>@item.Count</td>
             </tr>
         }
