@@ -1,0 +1,36 @@
+@if (Context.Request.Cookies["CookieConsent"] != "all" &&
+     Context.Request.Cookies["CookieConsent"] != "necessary")
+{
+    <div class="container mb-3">
+        <div class="alert alert-light border shadow-sm">
+
+            <h5>Slapukų naudojimas</h5>
+
+            <p>
+                Naudojame būtinuosius slapukus sistemos veikimui užtikrinti.
+                Gavę jūsų sutikimą, rinksime svetainės lankomumo statistiką.
+                Jūsų pasirinkimas išsaugomas 30 dienų.
+            </p>
+
+            <form asp-area="" asp-controller="Cookie"
+                  asp-action="SetConsent" method="post">
+
+                <input type="hidden" name="returnUrl"
+                       value="@(Context.Request.Path + Context.Request.QueryString)" />
+
+                <button type="submit" name="consent"
+                        value="necessary"
+                        class="btn btn-outline-secondary">
+                    Tik būtinieji
+                </button>
+
+                <button type="submit" name="consent"
+                        value="all"
+                        class="btn btn-outline-secondary">
+                    Sutikti su visais
+                </button>
+
+            </form>
+        </div>
+    </div>
+}

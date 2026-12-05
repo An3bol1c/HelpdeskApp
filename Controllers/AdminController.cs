@@ -167,4 +167,15 @@ public class AdminController : Controller
             .Select(role => role.Name!)
             .ToListAsync();
     }
+
+    [HttpGet]
+    public async Task<IActionResult> Analytics()
+    {
+        var pageViews = await _context.PageViews
+            .AsNoTracking()
+            .OrderByDescending(p => p.Count)
+            .ToListAsync();
+
+        return View(pageViews);
+    }
 }

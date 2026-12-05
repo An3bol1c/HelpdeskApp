@@ -56,6 +56,27 @@ namespace HelpdeskApp.Data.Migrations
                     b.ToTable("Equipment");
                 });
 
+            modelBuilder.Entity("HelpdeskApp.Models.PageView", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("Count")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("Page")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("Page")
+                        .IsUnique();
+
+                    b.ToTable("PageViews");
+                });
+
             modelBuilder.Entity("HelpdeskApp.Models.Ticket", b =>
                 {
                     b.Property<int>("Id")

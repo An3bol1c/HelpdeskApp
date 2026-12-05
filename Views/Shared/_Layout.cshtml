@@ -34,6 +34,9 @@
                             <li class="nav-item">
                                 <a class="nav-link" asp-controller="Admin" asp-action="ManageRoles">Vartotojai ir rolės</a>
                             </li>
+                            <li class="nav-item">
+                                <a class="nav-link" asp-controller="Admin" asp-action="Analytics">Lankomumo statistika</a>
+                            </li>
                         }
                         @if (User.IsInRole("Admin") || User.IsInRole("Technician"))
                         {
@@ -70,12 +73,27 @@
         @RenderBody()
     </main>
 
+    <partial name="_CookieConsent" />
+
     <footer class="border-top bg-white mt-auto py-3">
-        <div class="container small text-muted">
-            &copy; 2026 - IT Helpdesk - Klaidas Kasparavičius -
-            <a href="mailto:klaidasnu10@gmail.com">klaidasnu10@gmail.com</a>
-        </div>
-    </footer>
+    <div class="container small text-muted">
+        &copy; 2026 - IT Helpdesk - Klaidas Kasparavičius -
+        <a href="mailto:klaidasnu10@gmail.com">klaidasnu10@gmail.com</a>
+
+        <form asp-area="" asp-controller="Cookie"
+              asp-action="ResetConsent" method="post"
+              class="d-inline">
+
+            <input type="hidden" name="returnUrl"
+                   value="@(Context.Request.Path + Context.Request.QueryString)" />
+
+            <button type="submit"
+                    class="btn btn-link btn-sm">
+                Slapukų nustatymai
+            </button>
+        </form>
+    </div>
+</footer>
 
     <script src="~/lib/jquery/dist/jquery.min.js"></script>
     <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>

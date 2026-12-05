@@ -1,7 +1,7 @@
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using HelpdeskApp.Data;
-using HelpdeskApp.Models;
+using HelpdeskApp.Filters;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -15,7 +15,12 @@ builder.Services.AddDefaultIdentity<IdentityUser>(options =>
     .AddRoles<IdentityRole>()
     .AddEntityFrameworkStores<ApplicationDbContext>();
 
-builder.Services.AddControllersWithViews();
+builder.Services.AddScoped<PageViewFilter>();
+
+builder.Services.AddControllersWithViews(options =>
+{
+    options.Filters.AddService<PageViewFilter>();
+});
 
 var app = builder.Build();
 

@@ -1,0 +1,40 @@
+@model IEnumerable<HelpdeskApp.Models.PageView>
+
+@{
+    ViewData["Title"] = "Lankomumo statistika";
+}
+
+<h2>Lankomumo statistika</h2>
+
+<p class="text-muted">
+    Statistika apima tik naudotojų, sutikusių
+    su analitika, puslapių peržiūras.
+</p>
+
+<div class="alert alert-info">
+    Bendras peržiūrų skaičius: 
+    <strong>@Model.Sum(p => p.Count)</strong>
+</div>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Puslapis</th>
+            <th>Peržiūrų skaičius</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.Page</td>
+                <td>@item.Count</td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+@if (!Model.Any())
+{
+    <p>Statistikos duomenų dar nėra.</p>
+}
