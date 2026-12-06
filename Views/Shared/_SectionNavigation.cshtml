@@ -1,0 +1,86 @@
+@{
+    var controller = ViewContext.RouteData.Values["controller"]?.ToString();
+    var action = ViewContext.RouteData.Values["action"]?.ToString();
+
+    var isTechnician = controller == "Technician";
+    var isEquipment = controller == "Equipment";
+
+    var canManageIT = User.IsInRole("Admin") ||
+                      User.IsInRole("Technician");
+}
+
+@if (canManageIT && (isTechnician || isEquipment))
+{
+    <div class="d-flex flex-wrap gap-2 mb-4 d-print-none">
+
+        <a asp-controller="Technician" asp-action="Index"
+           class="btn @(isTechnician && action == "Index" 
+               ? "btn-primary" : "btn-outline-primary")">
+            IT skydelis
+        </a>
+
+        <a asp-controller="Technician" asp-action="Tickets"
+           class="btn @(isTechnician && action == "Tickets" 
+               ? "btn-primary" : "btn-outline-primary")">
+            Gedimai
+        </a>
+
+        <a asp-controller="Equipment" asp-action="Index"
+           class="btn @(isEquipment 
+               ? "btn-primary" : "btn-outline-primary")">
+            Įrangos valdymas
+        </a>
+
+    </div>
+}
+
+@if (User.IsInRole("Admin") && controller == "Admin")
+{
+    <div class="d-flex flex-wrap gap-2 mb-4 d-print-none">
+
+        <a asp-controller="Admin" asp-action="Index"
+           class="btn @(action == "Index"
+               ? "btn-primary" : "btn-outline-primary")">
+            Administratoriaus skydelis
+        </a>
+
+        <a asp-controller="Admin" asp-action="ManageRoles"
+           class="btn @(action == "ManageRoles"
+               ? "btn-primary" : "btn-outline-primary")">
+            Vartotojai ir rolės
+        </a>
+
+        <a asp-controller="Admin" asp-action="Analytics"
+           class="btn @(action == "Analytics"
+               ? "btn-primary" : "btn-outline-primary")">
+            Lankomumo statistika
+        </a>
+
+    </div>
+}
+
+@if (User.IsInRole("User") &&
+    (controller == "User" || controller == "Tickets"))
+{
+    <div class="d-flex flex-wrap gap-2 mb-4 d-print-none">
+
+        <a asp-controller="User" asp-action="Index"
+           class="btn @(controller == "User" && action == "Index"
+               ? "btn-primary" : "btn-outline-primary")">
+            Mano skydelis
+        </a>
+
+        <a asp-controller="User" asp-action="MyTickets"
+           class="btn @(controller == "User" && action == "MyTickets"
+               ? "btn-primary" : "btn-outline-primary")">
+            Mano gedimai
+        </a>
+
+        <a asp-controller="Tickets" asp-action="Create"
+           class="btn @(controller == "Tickets" && action == "Create"
+               ? "btn-primary" : "btn-outline-primary")">
+            Registruoti gedimą
+        </a>
+
+    </div>
+}
