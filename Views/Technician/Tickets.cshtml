@@ -30,6 +30,21 @@
     <div>
         <h1 class="h2 mb-0">Gedimai</h1>
     </div>
+
+    <a asp-controller="Technician"
+       asp-action="Tickets"
+       asp-route-report="true"
+       asp-route-status="@Model.Status"
+       asp-route-search="@Model.Search"
+       asp-route-reporterId="@Model.ReporterId"
+       asp-route-categoryId="@Model.CategoryId"
+       asp-route-equipmentId="@Model.EquipmentId"
+       asp-route-priority="@Model.Priority"
+       asp-route-fromDate="@Model.FromDate?.ToString("yyyy-MM-dd")"
+       asp-route-toDate="@Model.ToDate?.ToString("yyyy-MM-dd")"
+       class="btn btn-outline-primary">
+        Statistikos ataskaita
+    </a>
 </div>
 
 <div class="btn-group mb-4" role="group" aria-label="Gedimų būsena">
@@ -119,9 +134,6 @@
     <div class="col-12">
         <div asp-validation-summary="All" class="text-danger" role="alert"></div>
         <button type="submit" class="btn btn-primary">Filtruoti</button>
-        <button type="submit" name="report" value="true" class="btn btn-outline-primary">
-            Statistikos ataskaita
-        </button>
         <a asp-action="Tickets" asp-route-status="@Model.Status" class="btn btn-outline-secondary">Išvalyti filtrus</a>
     </div>
     </div>
