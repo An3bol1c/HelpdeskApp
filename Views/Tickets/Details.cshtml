@@ -33,6 +33,20 @@
     </div>
 </div>
 
-<a asp-action="Index" class="btn btn-outline-secondary mt-3">
-    Grįžti į gedimų sąrašą
-</a>
+@if (User.IsInRole("Admin") || User.IsInRole("Technician"))
+{
+    <a asp-controller="Technician"
+       asp-action="Tickets"
+       asp-route-status="@(Model.Status == "Closed" ? "closed" : "active")"
+       class="btn btn-outline-secondary mt-3">
+        Grįžti į gedimų sąrašą
+    </a>
+}
+else
+{
+    <a asp-controller="User"
+       asp-action="MyTickets"
+       class="btn btn-outline-secondary mt-3">
+        Grįžti į gedimų sąrašą
+    </a>
+}
