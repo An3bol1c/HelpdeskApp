@@ -120,6 +120,9 @@
     <div class="col-12">
         <div asp-validation-summary="All" class="text-danger" role="alert"></div>
         <button type="submit" class="btn btn-primary">Filtruoti</button>
+        <button type="submit" name="report" value="true" class="btn btn-outline-primary">
+            Statistikos ataskaita
+        </button>
         <a asp-action="Tickets" asp-route-status="@Model.Status" class="btn btn-outline-secondary">Išvalyti filtrus</a>
     </div>
     </div>

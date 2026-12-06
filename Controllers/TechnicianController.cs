@@ -40,7 +40,8 @@ public class TechnicianController : Controller
         DateOnly? fromDate,
         DateOnly? toDate,
         string? sortBy,
-        string? sortDirection)
+        string? sortDirection,
+        bool report = false)
     {
         var selectedStatus = string.Equals(status, "closed", StringComparison.OrdinalIgnoreCase)
             ? "closed"
@@ -101,6 +102,35 @@ public class TechnicianController : Controller
                     : LocalDateStartAsUtc(toDate.Value.AddDays(1));
                 filteredTickets = filteredTickets.Where(ticket => ticket.CreatedAt < endUtc);
             }
+        }
+        if (report)
+        {
+            if (!ModelState.IsValid)
+            {
+                return BadRequest("Neteisingi ataskaitos filtrai.");
+            }
+
+            var statistics = await filteredTickets
+                .GroupBy(ticket => ticket.Category!.Name)
+                .Select(group => new CategoryStatistics
+                {
+                    CategoryName = group.Key,
+                    TotalTickets = group.Count(),
+                    ActiveTickets = group.Count(t => t.Status != "Closed"),
+                    ClosedTickets = group.Count(t => t.Status == "Closed")
+                })
+                .OrderBy(c => c.CategoryName)
+                .ToListAsync();
+
+            var reportModel = new TicketReportViewModel
+            {
+                TotalTickets = statistics.Sum(c => c.TotalTickets),
+                ActiveTickets = statistics.Sum(c => c.ActiveTickets),
+                ClosedTickets = statistics.Sum(c => c.ClosedTickets),
+                Categories = statistics
+            };
+
+            return View("Report", reportModel);
         }
 
         var statusCounts = await filteredTickets

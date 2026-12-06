@@ -13,7 +13,6 @@ public class Ticket
     public string Status { get; set; } = "Open";
     public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
     public DateTime? ClosedAt { get; set; }
-
     public int EquipmentId { get; set; }
     public Equipment? Equipment { get; set; }
     public int CategoryId { get; set; }

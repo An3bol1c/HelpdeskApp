@@ -1,0 +1,68 @@
+@model HelpdeskApp.Models.TicketReportViewModel
+
+@{
+    ViewData["Title"] = "Gedimų statistikos ataskaita";
+}
+
+<h2>Gedimų statistikos ataskaita</h2>
+
+<div class="mb-3 d-print-none">
+    <button type="button" class="btn btn-primary"
+            onclick="window.print()">
+        Spausdinti ataskaitą
+    </button>
+</div>
+
+<p>Sudarymo data: @Model.GeneratedAt.ToString("yyyy-MM-dd HH:mm")</p>
+
+<h4>Bendra statistika</h4>
+
+<table class="table table-bordered">
+    <tbody>
+        <tr>
+            <th>Bendras gedimų skaičius</th>
+            <td>@Model.TotalTickets</td>
+        </tr>
+        <tr>
+            <th>Aktyvūs gedimai</th>
+            <td>@Model.ActiveTickets</td>
+        </tr>
+        <tr>
+            <th>Išspręsti gedimai</th>
+            <td>@Model.ClosedTickets</td>
+        </tr>
+        <tr>
+            <th>Išspręstų gedimų dalis</th>
+            <td>@(Model.ClosedPercentage)%</td>
+        </tr>
+    </tbody>
+</table>
+
+<h4>Statistika pagal kategorijas</h4>
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Kategorija</th>
+            <th>Iš viso</th>
+            <th>Aktyvūs</th>
+            <th>Išspręsti</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model.Categories)
+        {
+            <tr>
+                <td>@item.CategoryName</td>
+                <td>@item.TotalTickets</td>
+                <td>@item.ActiveTickets</td>
+                <td>@item.ClosedTickets</td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/report.css"
+          asp-append-version="true" />
+}
